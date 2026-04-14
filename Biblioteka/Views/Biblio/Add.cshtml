@@ -1,0 +1,39 @@
+﻿@model Biblioteka.Models.Book
+
+<h2>Книга</h2>
+
+@Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        Название:
+        <input asp-for="Title" />
+        <span asp-validation-for="Title"></span>
+    </div>
+
+    <div>
+        Автор:
+        <input asp-for="Author" />
+        <span asp-validation-for="Author"></span>
+    </div>
+
+    <div>
+        Дата:
+        <input asp-for="LastTakeDate" type="date" />
+        <span asp-validation-for="LastTakeDate"></span>
+    </div>
+
+    <div>
+        ФИО читателя:
+        <input asp-for="ReaderName" />
+        <span asp-validation-for="ReaderName"></span>
+    </div>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
